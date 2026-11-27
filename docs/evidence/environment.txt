@@ -1,0 +1,4 @@
+Evidence collected: 2026-11-27 06:01 UTC
+Engine: 4.7.2.stable.official.ed1daf0bf
+Renderer for play-tests: OpenGL Compatibility on Mesa llvmpipe (software), virtual display
+Simulated notch insets (0,21,47,47: top,bottom,left,right) applied to the 844x390 play-through

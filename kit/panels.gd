@@ -150,11 +150,26 @@ static func parent_gate() -> bool:
 		if wrong > 0 and not options.has(wrong):
 			options.append(wrong)
 	options.shuffle()
-	var m := KitModal.new("Grown-ups only", true, 360.0)
+	var vp := App.viewport_size()
+	var wide := vp.x > vp.y
+	var m := KitModal.new("Grown-ups only", true, 420.0 if wide else 360.0)
 	m.name = "ParentGate"
 	m.add_text("To continue, please answer:\n%d x %d = ?" % [a, b], 20)
-	for opt in options:
-		m.add_button(str(opt), "secondary", "right" if opt == answer else "wrong_%d" % opt)
+	if wide:
+		# a short landscape screen: the three answers side by side, so the question fits without scrolling
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		for opt in options:
+			var id := "right" if opt == answer else "wrong_%d" % opt
+			var btn := UI.button(str(opt), "secondary")
+			btn.name = id.to_pascal_case() + "Button"
+			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			btn.pressed.connect(func() -> void: m.close(id))
+			row.add_child(btn)
+		m.add(row)
+	else:
+		for opt in options:
+			m.add_button(str(opt), "secondary", "right" if opt == answer else "wrong_%d" % opt)
 	m.add_button("Cancel", "ghost", "cancel")
 	m.set_meta("answer", answer)
 	App.push_modal(m)

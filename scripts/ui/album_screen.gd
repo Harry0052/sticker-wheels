@@ -10,7 +10,7 @@ class Tile extends Control:
 	func _init(p_part: Dictionary, p_got: bool) -> void:
 		part = p_part
 		got = p_got
-		custom_minimum_size = Vector2(96, 96)
+		custom_minimum_size = Vector2(80, 80)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
@@ -33,7 +33,7 @@ class Machine extends BaseButton:
 		build = p_build
 		parts = p_parts
 		n = p_n
-		custom_minimum_size = Vector2(150, 110)
+		custom_minimum_size = Vector2(104, 96)
 		focus_mode = Control.FOCUS_NONE
 
 	func _draw() -> void:
@@ -82,7 +82,11 @@ func _enter() -> void:
 	body.add_child(count)
 	var grid := GridContainer.new()
 	grid.name = "Stickers"
-	grid.columns = 8
+	# as many columns as fit the safe width (side notches included), leaving room for the scroll bar
+	var vp := App.viewport_size()
+	var sm := App.safe_margins()
+	var avail := vp.x - float(sm.get("left", 0.0)) - float(sm.get("right", 0.0)) - 24.0 - 20.0
+	grid.columns = clampi(int((avail + 8.0) / 88.0), 4, 10)
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	for p in garage.part_list():
