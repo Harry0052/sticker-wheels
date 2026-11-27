@@ -1,0 +1,30 @@
+{
+	"_comment": "Sticker Wheels parts. Every part is one sticker: it can sit in one socket at a time. Sizes in px; mass in toy units; grip is how hard a wheel can push before it slips; speed adds to the body's motor speed. Bodies list their sockets (local px, y down, from the body's centre). 'start': owned from the beginning; the rest are won by finishing courses.",
+	"parts": [
+		{"id": "box", "kind": "body", "name": "Box Car", "color": "EBC96B", "size": [92, 40], "mass": 4.0, "fuel": 14.0, "speed": 210, "start": true,
+			"sockets": {"front": [33, 22], "back": [-33, 22], "booster": [-30, -28], "topper": [14, -26]}},
+		{"id": "tub", "kind": "body", "name": "Bathtub", "color": "7AA9D8", "size": [112, 42], "mass": 5.5, "fuel": 16.0, "speed": 190,
+			"sockets": {"front": [42, 22], "back": [-42, 22], "booster": [-38, -28], "topper": [10, -28]}},
+		{"id": "banana", "kind": "body", "name": "Banana", "color": "F3D35B", "size": [124, 30], "mass": 2.8, "fuel": 11.0, "speed": 250,
+			"sockets": {"front": [46, 16], "back": [-46, 16], "booster": [-44, -20], "topper": [0, -22]}},
+		{"id": "shoe", "kind": "body", "name": "Big Shoe", "color": "E77C7B", "size": [100, 54], "mass": 4.8, "fuel": 15.0, "speed": 205,
+			"sockets": {"front": [40, 28], "back": [-30, 28], "booster": [-34, -34], "topper": [-8, -34]}},
+		{"id": "button", "kind": "wheel", "name": "Button", "color": "E77C7B", "radius": 16, "grip": 0.75, "mass": 0.5, "speed": 0, "start": true},
+		{"id": "donut", "kind": "wheel", "name": "Donut", "color": "D9A066", "radius": 20, "grip": 0.95, "mass": 0.8, "speed": 0, "start": true},
+		{"id": "monster", "kind": "wheel", "name": "Monster", "color": "4A4F5C", "radius": 30, "grip": 1.05, "mass": 1.6, "speed": -10},
+		{"id": "skate", "kind": "wheel", "name": "Roller", "color": "95C5A2", "radius": 12, "grip": 0.55, "mass": 0.3, "speed": 45},
+		{"id": "gear", "kind": "wheel", "name": "Gear", "color": "9AA3B5", "radius": 22, "grip": 1.45, "mass": 1.0, "speed": -15},
+		{"id": "spring", "kind": "booster", "name": "Spring", "color": "95C5A2", "start": true, "impulse": [190, -380]},
+		{"id": "rocket", "kind": "booster", "name": "Rocket", "color": "E77C7B", "thrust": 1.5, "secs": 1.3},
+		{"id": "balloon", "kind": "booster", "name": "Balloon", "color": "7AA9D8", "lift": 1.15, "secs": 2.5},
+		{"id": "duck", "kind": "topper", "name": "Rubber Duck", "color": "EBC96B"},
+		{"id": "crown", "kind": "topper", "name": "Crown", "color": "F3B43F"},
+		{"id": "shades", "kind": "topper", "name": "Cool Shades", "color": "3A3F4B"}
+	],
+	"sockets": [
+		{"id": "front", "accepts": "wheel"},
+		{"id": "back", "accepts": "wheel"},
+		{"id": "booster", "accepts": "booster"},
+		{"id": "topper", "accepts": "topper"}
+	]
+}

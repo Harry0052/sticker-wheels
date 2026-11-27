@@ -1,0 +1,292 @@
+{
+	"_comment": "Sticker Wheels courses, one per theme. 'ground' is the track's top edge, a polyline (x right, y down). Falling below 'kill_y' is a splash. 'finish' is the finish flag's x. 'reference' is a build (and when to tap the booster, in seconds after GO, or -1 for never) that finishes; tools/track_report.gd checks it and searches for others. 'unlocks' are the stickers won by finishing it the first time.",
+	"tracks": [
+		{
+			"id": "kitchen",
+			"name": "Kitchen Table",
+			"theme": "kitchen",
+			"finish": 1900,
+			"kill_y": 460,
+			"ground": [
+				[
+					-300,
+					300
+				],
+				[
+					440,
+					300
+				],
+				[
+					447,
+					290
+				],
+				[
+					477,
+					290
+				],
+				[
+					484,
+					300
+				],
+				[
+					700,
+					300
+				],
+				[
+					840,
+					266
+				],
+				[
+					1000,
+					266
+				],
+				[
+					1080,
+					300
+				],
+				[
+					1360,
+					300
+				],
+				[
+					1367,
+					290
+				],
+				[
+					1449,
+					290
+				],
+				[
+					1456,
+					300
+				],
+				[
+					2300,
+					300
+				]
+			],
+			"reference": {
+				"body": "box",
+				"front": "donut",
+				"back": "button",
+				"booster": "spring",
+				"topper": "",
+				"boost_at": -1
+			},
+			"unlocks": [
+				"monster",
+				"balloon",
+				"duck"
+			]
+		},
+		{
+			"id": "sandbox",
+			"name": "Sandbox Hills",
+			"theme": "sandbox",
+			"finish": 2150,
+			"kill_y": 460,
+			"ground": [
+				[
+					-300,
+					300
+				],
+				[
+					380,
+					300
+				],
+				[
+					620,
+					130
+				],
+				[
+					760,
+					130
+				],
+				[
+					1040,
+					300
+				],
+				[
+					1300,
+					300
+				],
+				[
+					1460,
+					165
+				],
+				[
+					1560,
+					165
+				],
+				[
+					1760,
+					300
+				],
+				[
+					2500,
+					300
+				]
+			],
+			"reference": {
+				"body": "box",
+				"front": "donut",
+				"back": "monster",
+				"booster": "spring",
+				"topper": "",
+				"boost_at": -1
+			},
+			"unlocks": [
+				"tub",
+				"gear",
+				"crown"
+			]
+		},
+		{
+			"id": "bath",
+			"name": "Bath Bridge",
+			"theme": "bath",
+			"finish": 1750,
+			"kill_y": 420,
+			"ground": [
+				[
+					-300,
+					300
+				],
+				[
+					620,
+					300
+				],
+				[
+					620,
+					470
+				],
+				[
+					790,
+					470
+				],
+				[
+					790,
+					340
+				],
+				[
+					940,
+					340
+				],
+				[
+					1040,
+					300
+				],
+				[
+					1240,
+					300
+				],
+				[
+					1247,
+					290
+				],
+				[
+					1277,
+					290
+				],
+				[
+					1284,
+					300
+				],
+				[
+					2200,
+					300
+				]
+			],
+			"reference": {
+				"body": "box",
+				"front": "donut",
+				"back": "button",
+				"booster": "spring",
+				"topper": "",
+				"boost_at": 2.3
+			},
+			"unlocks": [
+				"rocket",
+				"banana",
+				"skate"
+			]
+		},
+		{
+			"id": "shelf",
+			"name": "Toy Shelf",
+			"theme": "shelf",
+			"finish": 2200,
+			"kill_y": 420,
+			"ground": [
+				[
+					-300,
+					300
+				],
+				[
+					500,
+					300
+				],
+				[
+					518,
+					282
+				],
+				[
+					560,
+					282
+				],
+				[
+					578,
+					264
+				],
+				[
+					620,
+					264
+				],
+				[
+					638,
+					246
+				],
+				[
+					900,
+					246
+				],
+				[
+					900,
+					470
+				],
+				[
+					1050,
+					470
+				],
+				[
+					1050,
+					290
+				],
+				[
+					1200,
+					290
+				],
+				[
+					1260,
+					300
+				],
+				[
+					2600,
+					300
+				]
+			],
+			"reference": {
+				"body": "box",
+				"front": "monster",
+				"back": "donut",
+				"booster": "balloon",
+				"topper": "",
+				"boost_at": 1.8
+			},
+			"unlocks": [
+				"shoe",
+				"shades"
+			]
+		}
+	]
+}

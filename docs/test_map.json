@@ -1,0 +1,60 @@
+{
+	"title": "Sticker Wheels",
+	"sweeps": [
+		{"label": "Every course can be finished with the stickers owned by then (content report)", "file": "docs/track_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every course can be finished"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Invalid parts snap back.",
+			"how": "A part dropped on a circle that doesn't take its kind, a sticker not yet won, an unknown part or a missing circle is refused, and the car is unchanged. On screen the sticker flies back to its card. The play-test bot drags the spring onto a wheel circle with a finger.",
+			"tests": ["test_wheels.gd::test_t01_invalid_parts_snap_back", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the car is unchanged: the spring snapped back (T01)"]},
+		{"id": "T02", "text": "Same part cannot occupy two sockets.",
+			"how": "Every part is one sticker. Dropping it on another circle moves it and empties the first, and whatever was in the new circle goes back to the tray. 3,000 random drops never leave a sticker in two circles, and a damaged save with a sticker twice is repaired. On screen, the bot drags a wheel from one circle to the other and back.",
+			"tests": ["test_wheels.gd::test_t02_one_part_one_socket", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the button wheel moved to the front, the back is empty (T02)", "and back again: still in one place only", "GO waits for two wheels"]},
+		{"id": "T03", "text": "Physics respawns cleanly.",
+			"how": "The physics runs on a fixed step with no randomness. After any run, on any course, with any car, reset() leaves exactly the state of a fresh start. The same car and taps then give the same result, to the pixel. The same drive at 30, 60 and 120 frames a second ends the same. Retry on screen is instant.",
+			"tests": ["test_wheels.gd::test_t03_physics_respawns_cleanly"],
+			"bot": ["retry is instant"]},
+		{"id": "T04", "text": "Boost fires once per run.",
+			"how": "The booster fires only while driving, once. A second tap does nothing and adds nothing, and a new run has a fresh booster. With no booster there is nothing to fire, and nothing fires after the run ends. On screen, the booster button is spent after one tap.",
+			"tests": ["test_wheels.gd::test_t04_the_booster_fires_once_per_run"],
+			"bot": ["the booster was tapped", "and its button is spent for this run (T04)"]},
+		{"id": "T05", "text": "Finish flag cannot trigger after fail.",
+			"how": "A run ends once. A car that splashed, then is carried past the flag, stays failed with no finish event; a finished car can't fail. 40 random runs each end exactly once.",
+			"tests": ["test_wheels.gd::test_t05_the_finish_cannot_trigger_after_a_fail"],
+			"bot": ["no booster: a splash", "splash!"]},
+		{"id": "T06", "text": "Large accessibility hit boxes.",
+			"how": "The craft table and the drive are laid out by plain functions, checked at six landscape sizes and three sets of notch insets, for all four bodies. Every button, tab and card is at least 56 px; none overlap; all sit inside the safe area. Every snap circle is at least 76 px across (and grows by 14 px for a drop), and the booster button is at least 110 px. On every screen of the play-through, every visible button and card is measured.",
+			"tests": ["test_wheels.gd::test_t06_large_hit_boxes"],
+			"bot": ["table: every button and card is big enough", "drive: every button and card is big enough", "home: every button and card is big enough", "courses: every button and card is big enough", "album: every button and card is big enough"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["the starting car is ready"]},
+		{"case": "First tutorial", "how": "PLAY opens the craft table with a car ready; one tap on GO starts the guided first drive, and a hint shows the booster. The starting car finishes the first course even without the booster.", "tests": ["test_wheels.gd::test_every_course_can_be_finished_with_the_stickers_owned_by_then"], "bot": ["the first drive is guided", "Kitchen Table finished"]},
+		{"case": "Interruption / phone call", "how": "Simulated by the pause path: pausing freezes the physics (the car doesn't move) and resuming carries on. A real call needs a device.", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["everything is frozen"]},
+		{"case": "App background then resume", "how": "The course and the car on the craft table are saved on every change, and come back after the app is closed.", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"]},
+		{"case": "Rapid double tapping", "how": "The booster fires once per run; a finished course rewards its best stars once; random drops and taps are part of the soak.", "tests": ["test_wheels.gd::test_t04_the_booster_fires_once_per_run", "test_wheels.gd::test_courses_open_in_order_and_stars_count_once"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A sticker dragged off the screen snaps back to the tray; the soak drags touches past the edges.", "tests": ["test_wheels.gd::test_t01_invalid_parts_snap_back"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Landscape (both ways round) is locked in the project settings; layouts are checked from 16:9 phones to 4:3 tablets.", "sizes": 4, "tests": ["test_wheels.gd::test_t06_large_hit_boxes"]},
+		{"case": "30 fps vs 60 fps", "how": "The physics runs on a fixed 1/120 s step whatever the frame rate; the same drive ends the same at 30, 60 and 120 frames a second.", "tests": ["test_wheels.gd::test_t03_physics_respawns_cleanly"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion", "test_wheels.gd::test_every_sound_can_be_switched_off"], "bot": ["'All sound off' silences everything"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network", "test_wheels.gd::test_nothing_in_the_game_leads_outside_it"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_wheels.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "A run ends exactly once - finished or failed - and a course's stickers are won once.", "tests": ["test_wheels.gd::test_t05_the_finish_cannot_trigger_after_a_fail", "test_wheels.gd::test_courses_open_in_order_and_stars_count_once"]},
+		{"case": "Launch on small screen", "bot_label": "640x360"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 60 random cars (any body, any wheels, any booster, with and without assist) on random courses, with the booster at a random moment. The checks: the position, angle and speed stay finite, and every run ends.", "tests": ["test_wheels.gd::test_random_builds_never_break_the_physics"]},
+		{"case": "Forgiving booster timing", "how": "Extra: on the courses with a gap, the reference car can tap the booster any time in a window of at least a second; the content report lists every course's window.", "tests": ["test_wheels.gd::test_the_booster_window_is_forgiving"], "bot": ["the spring at the right moment: over the bath"]},
+		{"case": "Assist drive", "how": "Assist drive keeps wobbly cars upright: it never flips more than without it.", "tests": ["test_wheels.gd::test_assist_drive_keeps_wobbly_cars_upright"]},
+		{"case": "Scrapbook", "how": "Five pages of favourite machines; a saved car comes back exactly; only finished cars can be kept.", "tests": ["test_wheels.gd::test_the_scrapbook_keeps_five_machines", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["the car is kept on page 1"]}
+	],
+	"not_tested": [
+		"Play by real children on a physical phone or tablet.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation between the two landscape directions, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

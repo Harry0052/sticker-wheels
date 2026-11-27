@@ -1,0 +1,21 @@
+{
+	"_comment": "Sticker Wheels physics and rules (hypotheses, not proven balance). px, seconds, y down.",
+	"dt": 0.008333333,
+	"gravity": 600,
+	"spring_k": 420,
+	"spring_damp": 40,
+	"drive_gain": 2.5,
+	"roll_resist": 0.04,
+	"body_grip": 0.6,
+	"flip_angle": 1.75,
+	"flip_secs": 2.0,
+	"stall_speed": 12,
+	"stall_secs": 2.5,
+	"max_secs": 30,
+	"fuel_star": 0.25,
+	"tries_star": 3,
+	"assist_torque": 9.0,
+	"assist_damp": 3.0,
+	"grip_load": 1.4,
+	"low_weight": 30
+}

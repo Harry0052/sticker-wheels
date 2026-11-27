@@ -1,0 +1,9 @@
+Sticker Wheels content report: 4 courses, 15 sticker parts.
+
+  Kitchen Table  with  4 stickers:   4 of   4 cars can finish (2 with no booster); best booster window 8.00 s  OK
+  Sandbox Hills  with  7 stickers:  11 of  18 cars can finish (2 with no booster); best booster window 8.00 s  OK
+  Bath Bridge    with 10 stickers:  48 of  72 cars can finish (0 with no booster); best booster window 3.00 s; a gap: a booster is needed  OK
+  Toy Shelf      with 13 stickers: 180 of 240 cars can finish (0 with no booster); best booster window 7.00 s; a gap: a booster is needed  OK
+
+  stickers after every course: 15 of 15
+RESULT: every course can be finished with the stickers owned by then, the first with the starting car, and every gap needs a booster
