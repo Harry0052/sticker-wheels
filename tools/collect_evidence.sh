@@ -6,9 +6,9 @@
 # Needs xvfb-run when there is no display. Exits non-zero if any check failed.
 set -u
 GODOT="${GODOT:-godot}"
-SIZES="${SIZES:-390x844 360x640 430x932 768x1024}"
+SIZES="${SIZES:-844x390 640x360 932x430 1024x768}"
 SOAK_MINUTES="${SOAK_MINUTES:-20}"
-SAFE="${SAFE:-59,34,0,0}"
+SAFE="${SAFE:-0,21,47,47}"
 cd "$(dirname "$0")/.."
 EV=docs/evidence
 TMP="$(mktemp -d)"
