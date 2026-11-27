@@ -1,13 +1,7 @@
 {
   "bot": "res://tests/bot_smoke.gd",
-  "failures": [
-    "button 'TableButton' is partly off-screen or outside the safe area: [P: (835.0, 12.0), S: (56.0, 56.0)] (safe area [P: (47.0, 0.0), S: (750.0, 369.0)])",
-    "scrolling list '@ScrollContainer@204' is partly off-screen: [P: (59.0, 76.0), S: (832.0, 281.0)] (viewport (844.0, 390.0))",
-    "scrolling list '@ScrollContainer@204' is partly off-screen: [P: (59.0, 76.0), S: (832.0, 281.0)] (viewport (844.0, 390.0))",
-    "button 'CancelButton' is partly off-screen or outside the safe area: [P: (264.0, 316.5), S: (316.0, 56.0)] (safe area [P: (47.0, 0.0), S: (750.0, 369.0)])",
-    "text 'Grown-ups only' is partly off-screen: [P: (264.0, -3.5), S: (316.0, 33.0)] (viewport (844.0, 390.0))"
-  ],
-  "passed": false,
+  "failures": [],
+  "passed": true,
   "state_log": [
     "BOOT>HOME",
     "HOME>TUTORIAL",
@@ -89,9 +83,6 @@
     "ok: the spring at the right moment: over the bath ()",
     "the scrapbook and the album",
     "ok: the car is kept on page 1",
-    "FAIL: button 'TableButton' is partly off-screen or outside the safe area: [P: (835.0, 12.0), S: (56.0, 56.0)] (safe area [P: (47.0, 0.0), S: (750.0, 369.0)])",
-    "FAIL: scrolling list '@ScrollContainer@204' is partly off-screen: [P: (59.0, 76.0), S: (832.0, 281.0)] (viewport (844.0, 390.0))",
-    "FAIL: scrolling list '@ScrollContainer@204' is partly off-screen: [P: (59.0, 76.0), S: (832.0, 281.0)] (viewport (844.0, 390.0))",
     "ok: album: no text smaller than 16 px ",
     "ok: album: every text has enough contrast ",
     "ok: album: nothing leads outside the game ",
@@ -104,8 +95,6 @@
     "shot: 10_courses.png",
     "the grown-ups gate, then all sound off",
     "ok: the settings ask a grown-up first",
-    "FAIL: button 'CancelButton' is partly off-screen or outside the safe area: [P: (264.0, 316.5), S: (316.0, 56.0)] (safe area [P: (47.0, 0.0), S: (750.0, 369.0)])",
-    "FAIL: text 'Grown-ups only' is partly off-screen: [P: (264.0, -3.5), S: (316.0, 33.0)] (viewport (844.0, 390.0))",
     "ok: ParentGate: no text smaller than 16 px ",
     "ok: ParentGate: every text has enough contrast ",
     "ok: ParentGate: nothing leads outside the game ",
